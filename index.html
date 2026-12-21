@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر مسجد قباء</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-dark: #b38f1d;
+      --gold-light: #fdf8e7;
+      --white: #ffffff;
+      --bg: #faf9f5;
+      --text: #2c2a26;
+      --muted: #6e6a61;
+      --border: #e8e1cc;
+      --danger: #c0392b;
+      --success: #27ae60;
+      --shadow: 0 8px 24px rgba(179, 143, 29, 0.12);
+    }
+
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--white), var(--gold-light));
+      border-bottom: 2px solid var(--gold);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mosque-icon {
+      font-size: 30px;
+      background: var(--gold-light);
+      border: 2px solid var(--gold);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: transform 0.12s ease;
+    }
+    .mosque-icon:active { transform: scale(0.9); }
+    .brand h1 { margin: 0; font-size: 20px; color: var(--gold-dark); font-weight: 800; }
+    .brand small { display: block; color: var(--muted); font-size: 11px; }
+
+    .container { max-width: 1050px; margin: 22px auto; padding: 0 16px 40px; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .auth-box {
+      max-width: 420px;
+      margin: 45px auto;
+      text-align: center;
+    }
+    .auth-box .mosque-icon { margin: 0 auto 12px; width: 68px; height: 68px; font-size: 38px; cursor: pointer; }
+    .auth-box h2 { margin: 0 0 6px; color: var(--gold-dark); }
+    .auth-box p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+
+    label { display: block; text-align: right; font-weight: 700; font-size: 13px; margin: 10px 0 4px; color: var(--text); }
+    input, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+    input:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.18); }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; }
+    .btn-gold:hover { opacity: 0.93; }
+    .btn-outline { background: var(--white); color: var(--gold-dark); border: 1.5px solid var(--gold); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    button:disabled { background: #d6d3cb !important; color: #7e7b72 !important; cursor: not-allowed; opacity: 0.85; }
+
+    .points-badge {
+      background: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+    .product-emoji { font-size: 52px; margin: 6px 0; }
+    .product-title { font-weight: 800; font-size: 16px; margin: 4px 0; }
+    .product-desc { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+    .product-price { font-weight: 800; color: var(--gold-dark); font-size: 17px; margin-bottom: 10px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { background: var(--white); border: 1px solid var(--border); color: var(--text); }
+    .tab-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+    }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-approved { background: #d4edda; color: #155724; }
+    .status-rejected { background: #f8d7da; color: #721c24; }
+
+    .hidden { display: none !important; }
+    .alert {
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .alert-error { background: #fdecea; color: #a93226; border: 1px solid #f5c6cb; }
+    .alert-ok { background: #eafaf1; color: #1e8449; border: 1px solid #c3e6cb; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: grid;
+      place-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 390px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .bell-badge {
+      background: var(--danger);
+      color: #fff;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 11px;
+      margin-right: 4px;
+    }
+    .config-warning {
+      background: #fff3cd;
+      border: 1px solid #ffeeba;
+      color: #856404;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand" id="headerBrand" title="متجر مسجد قباء">
+      <div class="mosque-icon" id="mosqueTrigger">🕌</div>
+      <div>
+        <h1>متجر مسجد قباء</h1>
+        <small>منصة نقاط التسميع والمكافآت</small>
+      </div>
+    </div>
+    <div id="headerActions" class="row-actions"></div>
+  </header>
+
+  <main class="container">
+    <div id="configWarning" class="config-warning hidden">
+      ⚠️ <strong>تنبيه الربط:</strong> لم تقم بوضع مفاتيح Firebase بعد داخل ملف <code>index.html</code>. اتبع الخطوات لتشغيل قاعدة البيانات اللحظية.
+    </div>
+
+    <!-- واجهة تسجيل دخول الطالب -->
+    <section id="studentLoginView" class="card auth-box">
+      <div class="mosque-icon" id="mosqueTriggerLogin">🕌</div>
+      <h2>أهلاً بك في متجر مسجد قباء</h2>
+      <p>سجّل دخولك لعرض رصيد نقاطك وشراء الجوائز</p>
+      <form id="studentLoginForm">
+        <label>اسم المستخدم</label>
+        <input type="text" id="loginUsername" required placeholder="أدخل اسم المستخدم" />
+        <label>كلمة المرور</label>
+        <input type="password" id="loginPassword" required placeholder="أدخل كلمة المرور" />
+        <button type="submit" class="btn-gold" style="width:100%; margin-top:16px;">دخول</button>
+      </form>
+      <div id="loginError" class="alert alert-error hidden"></div>
+    </section>
+
+    <!-- واجهة الطالب -->
+    <section id="studentDashboard" class="hidden">
+      <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <h2 style="margin:0; color:var(--gold-dark);" id="studentWelcome">مرحباً</h2>
+          <small style="color:var(--muted);">رصيدك يتحدث تلقائياً من المشرف</small>
+        </div>
+        <div class="points-badge">⭐ <span id="studentPoints">0</span> نقطة</div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--gold-dark);">🛍️ المنتجات المتاحة</h3>
+        <div id="studentProductsGrid" class="grid"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--gold-dark);">📋 طلباتي</h3>
+        <div id="studentOrdersList"></div>
+      </div>
+    </section>
+
+    <!-- واجهة المشرف -->
+    <section id="adminDashboard" class="hidden">
+      <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h2 style="margin:0; color:var(--gold-dark);">👑 لوحة تحكم المشرف</h2>
+          <small style="color:var(--muted);">تحكم كامل بالطلاب والنقاط والمنتجات والطلبات</small>
+        </div>
+        <button class="btn-outline btn-sm" id="openChangePassBtn">تغيير كلمة مرور المشرف</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="ordersTab">الطلبات <span id="pendingBadge" class="bell-badge hidden">0</span></button>
+        <button class="tab-btn" data-tab="studentsTab">الطلاب والنقاط</button>
+        <button class="tab-btn" data-tab="productsTab">المنتجات</button>
+      </div>
+
+      <!-- تبويب الطلبات -->
+      <div id="ordersTab" class="card">
+        <h3 style="margin-top:0; color:var(--gold-dark);">🔔 طلبات الشراء الواردة</h3>
+        <div id="adminOrdersList"></div>
+      </div>
+
+      <!-- تبويب الطلاب -->
+      <div id="studentsTab" class="card hidden">
+        <h3 style="margin-top:0; color:var(--gold-dark);">➕ إضافة طالب جديد</h3>
+        <form id="addStudentForm" class="form-grid" style="margin-bottom:18px;">
+          <input type="text" id="newStudentName" placeholder="اسم الطالب الكامل" required />
+          <input type="text" id="newStudentUsername" placeholder="اسم المستخدم (للدخول)" required />
+          <input type="text" id="newStudentPassword" placeholder="كلمة المرور" required />
+          <input type="number" id="newStudentPoints" placeholder="نقاط البداية (افتراضي 0)" value="0" />
+          <button type="submit" class="btn-gold">إضافة الطالب</button>
+        </form>
+        <div id="adminStudentsList"></div>
+      </div>
+
+      <!-- تبويب المنتجات -->
+      <div id="productsTab" class="card hidden">
+        <h3 style="margin-top:0; color:var(--gold-dark);">➕ إضافة منتج جديد</h3>
+        <form id="addProductForm" class="form-grid" style="margin-bottom:18px;">
+          <input type="text" id="newProdEmoji" placeholder="أيقونة من الكيبورد مثل 🎁" required />
+          <input type="text" id="newProdTitle" placeholder="اسم المنتج" required />
+          <input type="number" id="newProdPrice" placeholder="السعر بالنقاط" min="1" required />
+          <input type="text" id="newProdDesc" placeholder="وصف قصير (اختياري)" />
+          <button type="submit" class="btn-gold">إضافة المنتج</button>
+        </form>
+        <div id="adminProductsGrid" class="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة دخول المشرف المخفية (5 ضغطات على المسجد) -->
+  <div id="adminLoginModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 style="margin-top:0; color:var(--gold-dark); text-align:center;">🔐 دخول المشرف</h3>
+      <form id="adminLoginForm">
+        <label>اسم مستخدم المشرف</label>
+        <input type="text" id="adminUserInput" required />
+        <label>كلمة مرور المشرف</label>
+        <input type="password" id="adminPassInput" required />
+        <div class="row-actions" style="margin-top:16px;">
+          <button type="submit" class="btn-gold" style="flex:1;">دخول</button>
+          <button type="button" class="btn-outline" id="closeAdminModalBtn">إلغاء</button>
+        </div>
+      </form>
+      <div id="adminLoginError" class="alert alert-error hidden"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تغيير كلمة مرور المشرف -->
+  <div id="changePassModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 style="margin-top:0; color:var(--gold-dark); text-align:center;">🔑 تغيير كلمة مرور المشرف</h3>
+      <form id="changePassForm">
+        <label>كلمة المرور الجديدة</label>
+        <input type="password" id="newAdminPass" required minlength="6" />
+        <div class="row-actions" style="margin-top:16px;">
+          <button type="submit" class="btn-gold" style="flex:1;">حفظ</button>
+          <button type="button" class="btn-outline" id="closePassModalBtn">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Modular v10) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc,
+      onSnapshot, query, where, orderBy, serverTimestamp, runTransaction, increment
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================
+    // 🔴 هنا فقط تضع إعدادات مشروعك من Firebase (خطوة 2 بالأسفل)
+    // =========================================================
+    const firebaseConfig = {
+  apiKey: "AIzaSyBTmObkXa7pqdSGkz4ewAaezjI6Rc3gG3U",
+  authDomain: "qubaa-store2.firebaseapp.com",
+  databaseURL: "https://qubaa-store2-default-rtdb.firebaseio.com",
+  projectId: "qubaa-store2",
+  storageBucket: "qubaa-store2.firebasestorage.app",
+  messagingSenderId: "427449555755",
+  appId: "1:427449555755:web:e7c7e036979732383ec36e"
+};
+    
+
+    const isConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PUT_");
+    if (!isConfigured) {
+      document.getElementById("configWarning").classList.remove("hidden");
+    }
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // إنشاء حساب المشرف المبدئي تلقائياً إذا لم يكن موجوداً
+    async function ensureAdminAccount() {
+      if (!isConfigured) return;
+      const adminRef = doc(db, "config", "admin");
+      const snap = await getDoc(adminRef);
+      if (!snap.exists()) {
+        await setDoc(adminRef, {
+          username: "hozefa",
+          password: "hozefa100h2009"
+        });
+      }
+    }
+    ensureAdminAccount().catch(console.error);
+
+    // عناصر الواجهة
+    const studentLoginView = document.getElementById("studentLoginView");
+    const studentDashboard = document.getElementById("studentDashboard");
+    const adminDashboard = document.getElementById("adminDashboard");
+    const headerActions = document.getElementById("headerActions");
+
+    // متغيرات الحالة
+    let currentStudentId = null;
+    let currentStudentData = null;
+    let isAdminLoggedIn = false;
+    let unsubscribers = [];
+
+    function clearListeners() {
+      unsubscribers.forEach(fn => fn && fn());
+      unsubscribers = [];
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 5 ضغطات على أيقونة المسجد لفتح دخول المشرف
+    let tapCount = 0;
+    let tapTimer = null;
+    function handleMosqueTap() {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        document.getElementById("adminLoginModal").classList.remove("hidden");
+        document.getElementById("adminLoginError").classList.add("hidden");
+      } else {
+        tapTimer = setTimeout(() => { tapCount = 0; }, 1600);
+      }
+    }
+    document.getElementById("mosqueTrigger").addEventListener("click", handleMosqueTap);
+    document.getElementById("mosqueTriggerLogin").addEventListener("click", handleMosqueTap);
+    document.getElementById("closeAdminModalBtn").addEventListener("click", () => {
+      document.getElementById("adminLoginModal").classList.add("hidden");
+    });
+
+    // تبديل العرض
+    function showView(view) {
+      studentLoginView.classList.add("hidden");
+      studentDashboard.classList.add("hidden");
+      adminDashboard.classList.add("hidden");
+      headerActions.innerHTML = "";
+
+      if (view === "login") {
+        studentLoginView.classList.remove("hidden");
+      } else if (view === "student") {
+        studentDashboard.classList.remove("hidden");
+        const outBtn = document.createElement("button");
+        outBtn.className = "btn-outline btn-sm";
+        outBtn.textContent = "تسجيل خروج";
+        outBtn.onclick = logout;
+        headerActions.appendChild(outBtn);
+      } else if (view === "admin") {
+        adminDashboard.classList.remove("hidden");
+        const outBtn = document.createElement("button");
+        outBtn.className = "btn-outline btn-sm";
+        outBtn.textContent = "خروج المشرف";
+        outBtn.onclick = logout;
+        headerActions.appendChild(outBtn);
+      }
+    }
+
+    function logout() {
+      clearListeners();
+      currentStudentId = null;
+      currentStudentData = null;
+      isAdminLoggedIn = false;
+      localStorage.removeItem("quba_student_id");
+      localStorage.removeItem("quba_admin");
+      showView("login");
+    }
+
+    // تسجيل دخول الطالب
+    document.getElementById("studentLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("loginError");
+      errBox.classList.add("hidden");
+      const username = document.getElementById("loginUsername").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      try {
+        const studentRef = doc(db, "students", username);
+        const snap = await getDoc(studentRef);
+        if (!snap.exists() || snap.data().password !== password) {
+          errBox.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        currentStudentId = username;
+        localStorage.setItem("quba_student_id", username);
+        startStudentSession(username);
+      } catch (err) {
+        errBox.textContent = "حدث خطأ في الاتصال بقاعدة البيانات. تأكد من إعدادات Firebase.";
+        errBox.classList.remove("hidden");
+        console.error(err);
+      }
+    });
+
+    function startStudentSession(studentId) {
+      clearListeners();
+      showView("student");
+
+      // استماع مباشر لبيانات الطالب ونقاطه
+      const unsubStudent = onSnapshot(doc(db, "students", studentId), (snap) => {
+        if (!snap.exists()) { logout(); return; }
+        currentStudentData = snap.data();
+        document.getElementById("studentWelcome").textContent = `مرحباً، ${currentStudentData.name}`;
+        document.getElementById("studentPoints").textContent = currentStudentData.points ?? 0;
+        renderStudentProducts(latestProducts);
+      });
+      unsubscribers.push(unsubStudent);
+
+      // استماع مباشر للمنتجات
+      const unsubProducts = onSnapshot(collection(db, "products"), (snap) => {
+        latestProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderStudentProducts(latestProducts);
+      });
+      unsubscribers.push(unsubProducts);
+
+      // استماع مباشر لطلبات الطالب
+      const qOrders = query(
+        collection(db, "orders"),
+        where("studentId", "==", studentId),
+        orderBy("createdAt", "desc")
+      );
+      const unsubOrders = onSnapshot(qOrders, (snap) => {
+        const container = document.getElementById("studentOrdersList");
+        if (snap.empty) {
+          container.innerHTML = `<p style="color:var(--muted);">لم تقم بأي طلب حتى الآن.</p>`;
+          return;
+        }
+        container.innerHTML = snap.docs.map(d => {
+          const o = d.data();
+          const label = o.status === "pending" ? "قيد المراجعة" : o.status === "approved" ? "مقبول ✅" : "مرفوض ❌";
+          const cls = o.status === "pending" ? "status-pending" : o.status === "approved" ? "status-approved" : "status-rejected";
+          return `
+            <div class="list-item">
+              <div>
+                <strong>${escapeHtml(o.productEmoji)} ${escapeHtml(o.productTitle)}</strong>
+                <div style="font-size:12px; color:var(--muted);">السعر: ${o.price} نقطة</div>
+              </div>
+              <span class="status-pill ${cls}">${label}</span>
+            </div>
+          `;
+        }).join("");
+      }, () => {
+        // بديل في حال لم يُنشأ الـ index بعد
+        const qSimple = query(collection(db, "orders"), where("studentId", "==", studentId));
+        onSnapshot(qSimple, (snap) => {
+          const container = document.getElementById("studentOrdersList");
+          const rows = snap.docs.map(d => d.data());
+          if (!rows.length) {
+            container.innerHTML = `<p style="color:var(--muted);">لم تقم بأي طلب حتى الآن.</p>`;
+            return;
+          }
+          container.innerHTML = rows.map(o => {
+            const label = o.status === "pending" ? "قيد المراجعة" : o.status === "approved" ? "مقبول ✅" : "مرفوض ❌";
+            const cls = o.status === "pending" ? "status-pending" : o.status === "approved" ? "status-approved" : "status-rejected";
+            return `
+              <div class="list-item">
+                <div>
+                  <strong>${escapeHtml(o.productEmoji)} ${escapeHtml(o.productTitle)}</strong>
+                  <div style="font-size:12px; color:var(--muted);">السعر: ${o.price} نقطة</div>
+                </div>
+                <span class="status-pill ${cls}">${label}</span>
+              </div>
+            `;
+          }).join("");
+        });
+      });
+      unsubscribers.push(unsubOrders);
+    }
+
+    let latestProducts = [];
+    function renderStudentProducts(products) {
+      const grid = document.getElementById("studentProductsGrid");
+      const pts = currentStudentData?.points ?? 0;
+      if (!products.length) {
+        grid.innerHTML = `<p style="color:var(--muted);">لا توجد منتجات حالياً.</p>`;
+        return;
+      }
+      grid.innerHTML = products.map(p => {
+        const canBuy = pts >= Number(p.price);
+        return `
+          <div class="product-card">
+            <div>
+              <div class="product-emoji">${escapeHtml(p.emoji)}</div>
+              <div class="product-title">${escapeHtml(p.title)}</div>
+              <div class="product-desc">${escapeHtml(p.desc || "")}</div>
+            </div>
+            <div>
+              <div class="product-price">⭐ ${p.price} نقطة</div>
+              <button class="btn-gold" style="width:100%;" ${canBuy ? "" : "disabled"}
+                onclick="window.buyProduct('${p.id}')">
+                ${canBuy ? "شراء" : "رصيد غير كافٍ"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // شراء منتج (الخيار الثاني: لا تُخصم النقاط إلا بعد قبول المشرف)
+    window.buyProduct = async (productId) => {
+      if (!currentStudentId || !currentStudentData) return;
+      const p = latestProducts.find(x => x.id === productId);
+      if (!p) return;
+      if ((currentStudentData.points ?? 0) < Number(p.price)) return;
+
+      await addDoc(collection(db, "orders"), {
+        studentId: currentStudentId,
+        studentName: currentStudentData.name,
+        studentPointsAtRequest: currentStudentData.points ?? 0,
+        productId: p.id,
+        productTitle: p.title,
+        productEmoji: p.emoji,
+        price: Number(p.price),
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+      alert("تم إرسال طلبك للمشرف بنجاح! سيتم خصم النقاط عند الموافقة.");
+    };
+
+    // تسجيل دخول المشرف
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const u = document.getElementById("adminUserInput").value.trim();
+      const p = document.getElementById("adminPassInput").value.trim();
+      const errBox = document.getElementById("adminLoginError");
+      errBox.classList.add("hidden");
+
+      try {
+        const snap = await getDoc(doc(db, "config", "admin"));
+        const creds = snap.exists() ? snap.data() : { username: "hozefa", password: "hozefa100h2009" };
+        if (u === creds.username && p === creds.password) {
+          isAdminLoggedIn = true;
+          localStorage.setItem("quba_admin", "1");
+          document.getElementById("adminLoginModal").classList.add("hidden");
+          startAdminSession();
+        } else {
+          errBox.textContent = "بيانات المشرف غير صحيحة.";
+          errBox.classList.remove("hidden");
+        }
+      } catch (err) {
+        errBox.textContent = "خطأ في الاتصال بقاعدة البيانات.";
+        errBox.classList.remove("hidden");
+        console.error(err);
+      }
+    });
+
+    // تبديل التبويبات في لوحة المشرف
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["ordersTab", "studentsTab", "productsTab"].forEach(id => {
+          document.getElementById(id).classList.add("hidden");
+        });
+        document.getElementById(btn.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    // تغيير كلمة مرور المشرف
+    document.getElementById("openChangePassBtn").addEventListener("click", () => {
+      document.getElementById("changePassModal").classList.remove("hidden");
+    });
+    document.getElementById("closePassModalBtn").addEventListener("click", () => {
+      document.getElementById("changePassModal").classList.add("hidden");
+    });
+    document.getElementById("changePassForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const np = document.getElementById("newAdminPass").value.trim();
+      await updateDoc(doc(db, "config", "admin"), { password: np });
+      document.getElementById("changePassModal").classList.add("hidden");
+      alert("تم تحديث كلمة مرور المشرف بنجاح.");
+    });
+
+    function startAdminSession() {
+      clearListeners();
+      showView("admin");
+
+      // استماع مباشر للطلاب
+      const unsubStudents = onSnapshot(collection(db, "students"), (snap) => {
+        const list = document.getElementById("adminStudentsList");
+        if (snap.empty) {
+          list.innerHTML = `<p style="color:var(--muted);">لا يوجد طلاب بعد. أضف أول طالب من النموذج أعلاه.</p>`;
+          return;
+        }
+        list.innerHTML = snap.docs.map(d => {
+          const s = d.data();
+          return `
+            <div class="list-item">
+              <div>
+                <strong>${escapeHtml(s.name)}</strong>
+                <div style="font-size:12px; color:var(--muted);">المستخدم: <code>${escapeHtml(d.id)}</code> | كلمة المرور: <code>${escapeHtml(s.password)}</code></div>
+              </div>
+              <div class="row-actions">
+                <span class="points-badge" style="font-size:13px; padding:4px 10px;">⭐ ${s.points ?? 0}</span>
+                <button class="btn-success btn-sm" onclick="window.adjustPoints('${d.id}', 10)">+10</button>
+                <button class="btn-success btn-sm" onclick="window.adjustPoints('${d.id}', 1)">+1</button>
+                <button class="btn-outline btn-sm" onclick="window.adjustPoints('${d.id}', -1)">-1</button>
+                <button class="btn-outline btn-sm" onclick="window.adjustPoints('${d.id}', -10)">-10</button>
+                <button class="btn-danger btn-sm" onclick="window.deleteStudent('${d.id}')">حذف</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+      unsubscribers.push(unsubStudents);
+
+      // استماع مباشر للمنتجات
+      const unsubProducts = onSnapshot(collection(db, "products"), (snap) => {
+        const grid = document.getElementById("adminProductsGrid");
+        if (snap.empty) {
+          grid.innerHTML = `<p style="color:var(--muted);">لا توجد منتجات بعد.</p>`;
+          return;
+        }
+        grid.innerHTML = snap.docs.map(d => {
+          const p = d.data();
+          return `
+            <div class="product-card">
+              <div>
+                <div class="product-emoji">${escapeHtml(p.emoji)}</div>
+                <div class="product-title">${escapeHtml(p.title)}</div>
+                <div class="product-desc">${escapeHtml(p.desc || "")}</div>
+              </div>
+              <div>
+                <div class="product-price">⭐ ${p.price} نقطة</div>
+                <button class="btn-danger btn-sm" style="width:100%;" onclick="window.deleteProduct('${d.id}')">حذف المنتج</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+      unsubscribers.push(unsubProducts);
+
+      // استماع مباشر للطلبات
+      const unsubOrders = onSnapshot(collection(db, "orders"), (snap) => {
+        const list = document.getElementById("adminOrdersList");
+        const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        const pendingCount = orders.filter(o => o.status === "pending").length;
+        const badge = document.getElementById("pendingBadge");
+        if (pendingCount > 0) {
+          badge.textContent = pendingCount;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+
+        if (!orders.length) {
+          list.innerHTML = `<p style="color:var(--muted);">لا توجد طلبات حتى الآن.</p>`;
+          return;
+        }
+        list.innerHTML = orders.map(o => {
+          const label = o.status === "pending" ? "قيد الانتظار" : o.status === "approved" ? "مقبول ✅" : "مرفوض ❌";
+          const cls = o.status === "pending" ? "status-pending" : o.status === "approved" ? "status-approved" : "status-rejected";
+          return `
+            <div class="list-item">
+              <div>
+                <strong>${escapeHtml(o.studentName)}</strong> (${escapeHtml(o.studentId)})
+                <div style="font-size:13px; margin-top:2px;">
+                  طلب: <strong>${escapeHtml(o.productEmoji)} ${escapeHtml(o.productTitle)}</strong> — السعر: <strong>${o.price} نقطة</strong>
+                </div>
+                <div style="font-size:12px; color:var(--muted);">رصيده وقت الطلب: ${o.studentPointsAtRequest ?? 0} نقطة</div>
+              </div>
+              <div class="row-actions">
+                <span class="status-pill ${cls}">${label}</span>
+                ${o.status === "pending" ? `
+                  <button class="btn-success btn-sm" onclick="window.approveOrder('${o.id}', '${o.studentId}', ${o.price})">قبول وخصم</button>
+                  <button class="btn-danger btn-sm" onclick="window.rejectOrder('${o.id}')">رفض</button>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+      unsubscribers.push(unsubOrders);
+    }
+
+    // إضافة طالب
+    document.getElementById("addStudentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newStudentName").value.trim();
+      const username = document.getElementById("newStudentUsername").value.trim().toLowerCase();
+      const password = document.getElementById("newStudentPassword").value.trim();
+      const points = Number(document.getElementById("newStudentPoints").value) || 0;
+      await setDoc(doc(db, "students", username), { name, password, points });
+      e.target.reset();
+      document.getElementById("newStudentPoints").value = 0;
+    });
+
+    // تعديل نقاط الطالب (+10 / +1 / -1 / -10)
+    window.adjustPoints = async (studentId, delta) => {
+      await updateDoc(doc(db, "students", studentId), {
+        points: increment(delta)
+      });
+    };
+
+    window.deleteStudent = async (studentId) => {
+      if (confirm(`هل أنت متأكد من حذف حساب الطالب "${studentId}"؟`)) {
+        await deleteDoc(doc(db, "students", studentId));
+      }
+    };
+
+    // إضافة وحذف منتج
+    document.getElementById("addProductForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "products"), {
+        emoji: document.getElementById("newProdEmoji").value.trim() || "🎁",
+        title: document.getElementById("newProdTitle").value.trim(),
+        price: Number(document.getElementById("newProdPrice").value),
+        desc: document.getElementById("newProdDesc").value.trim()
+      });
+      e.target.reset();
+    });
+
+    window.deleteProduct = async (productId) => {
+      if (confirm("حذف هذا المنتج نهائياً؟")) {
+        await deleteDoc(doc(db, "products", productId));
+      }
+    };
+
+    // قبول الطلب (يتحقق من الرصيد ويخصم النقاط دفعة واحدة بأمان)
+    window.approveOrder = async (orderId, studentId, price) => {
+      try {
+        await runTransaction(db, async (tx) => {
+          const sRef = doc(db, "students", studentId);
+          const oRef = doc(db, "orders", orderId);
+          const sSnap = await tx.get(sRef);
+          if (!sSnap.exists()) throw new Error("حساب الطالب غير موجود.");
+          const currentPts = Number(sSnap.data().points || 0);
+          if (currentPts < Number(price)) {
+            throw new Error(`رصيد الطالب الحالي (${currentPts}) غير كافٍ لسعر المنتج (${price}).`);
+          }
+          tx.update(sRef, { points: currentPts - Number(price) });
+          tx.update(oRef, { status: "approved" });
+        });
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    window.rejectOrder = async (orderId) => {
+      await updateDoc(doc(db, "orders", orderId), { status: "rejected" });
+    };
+
+    // استعادة الجلسة عند تحديث الصفحة
+    if (isConfigured) {
+      if (localStorage.getItem("quba_admin") === "1") {
+        startAdminSession();
+      } else if (localStorage.getItem("quba_student_id")) {
+        startStudentSession(localStorage.getItem("quba_student_id"));
+      }
+    }
+  </script>
+</body>
+</html>
